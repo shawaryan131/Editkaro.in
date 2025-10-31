@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editkaro.in | Contact</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <header>
+    <h1 class="logo">Editkaro.in</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="contact">
+    <h2>Contact Us</h2>
+
+    <form id="contact-form" name="contact-form">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <input type="text" name="phone" placeholder="Phone Number" />
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+
+    <p id="response"></p>
+  </section>
+
+  <footer>
+    <p>© 2025 Editkaro.in | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // 🔗 Replace this URL with your own Google Apps Script Web App URL
+    const scriptURL = "https://script.google.com/macros/s/AKfycbzYSBIew0S2pOGMY1EnysXu1goYteYACCfomjVb4TSl0_sJov68L2LSJWZJwZn4_hgm5g/exec"
+    const form = document.getElementById("contact-form");
+    const responseMsg = document.getElementById("response");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      responseMsg.innerText = "Sending...";
+
+      fetch(scriptURL, {
+        method: "POST",
+        body: new FormData(form),
+        mode: "no-cors",
+      })
+      .then(() => {
+        responseMsg.innerText = "Message sent successfully!";
+        form.reset();
+      })
+      .catch((error) => {
+        console.error("Error!", error.message);
+        responseMsg.innerText = "Error sending message. Please try again.";
+      });
+    });
+  </script>
+</body>
+</html>
+
